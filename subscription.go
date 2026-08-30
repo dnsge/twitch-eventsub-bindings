@@ -4,14 +4,20 @@ import (
 	"encoding/json"
 )
 
+type SubscriptionTransport struct {
+	Method   string `json:"method"`
+	Callback string `json:"callback"`
+}
+
 type Subscription struct {
-	ID        string      `json:"id"`
-	Type      string      `json:"type"`
-	Version   string      `json:"version"`
-	Status    string      `json:"status"`
-	Cost      int         `json:"cost"`
-	Condition interface{} `json:"condition"`
-	CreatedAt string      `json:"created_at"`
+	ID        string                `json:"id"`
+	Type      string                `json:"type"`
+	Version   string                `json:"version"`
+	Status    string                `json:"status"`
+	Cost      int                   `json:"cost"`
+	Condition interface{}           `json:"condition"`
+	CreatedAt string                `json:"created_at"`
+	Transport SubscriptionTransport `json:"transport"`
 }
 
 func (s *Subscription) ConditionChannelBan() (*ConditionChannelBan, error) {
